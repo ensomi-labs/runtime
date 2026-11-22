@@ -6,7 +6,12 @@
 # API replaces the core's instance after a trap (js/src/core.js). The core is built with simd128 (WebAssembly SIMD:
 # Chrome 91, Firefox 89, Safari 16.4, as onnxruntime-web's Wasm needs), with which resampling takes a fifth less time.
 set -e
-target_dir="${CARGO_TARGET_DIR:-target/generate}"
+if [ -n "${CARGO_TARGET_DIR:-}" ]; then
+  target_dir="$CARGO_TARGET_DIR"
+else
+  base_target_dir=$(cargo metadata --format-version 1 --no-deps | python3 -c 'import json,sys; print(json.load(sys.stdin)["target_directory"])')
+  target_dir="$base_target_dir/generate"
+fi
 CARGO_TARGET_DIR="$target_dir" RUSTFLAGS="${RUSTFLAGS:-} -C target-feature=+simd128" cargo build --release --target wasm32-unknown-unknown -p ensomi-generate-wasm
 wasm-bindgen --target web --experimental-reset-state-function --out-dir js/pkg "$target_dir/wasm32-unknown-unknown/release/ensomi_generate_wasm.wasm"
 rm -rf js/resampler js/licenses

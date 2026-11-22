@@ -5,8 +5,9 @@
 set -euo pipefail
 
 cd "$(dirname "$0")/.."
-mkdir -p "${CARGO_TARGET_DIR:-target}"
-target_dir=$(cd "${CARGO_TARGET_DIR:-target}" && pwd)
+raw_target_dir="${CARGO_TARGET_DIR:-$(cargo metadata --format-version 1 --no-deps | python3 -c 'import json,sys; print(json.load(sys.stdin)["target_directory"])')}"
+mkdir -p "$raw_target_dir"
+target_dir=$(cd "$raw_target_dir" && pwd)
 work="$target_dir/onnxruntime-android"
 tools="$target_dir/android-tools"
 export ANDROID_HOME="${ANDROID_HOME:-$HOME/Library/Android/sdk}"
