@@ -19,3 +19,4 @@ cp -R assets/resampler js/resampler
 mkdir -p js/licenses
 cp -R licenses/symphonia js/licenses/symphonia
 cp LICENSE js/LICENSE
+cp NOTICE js/NOTICE

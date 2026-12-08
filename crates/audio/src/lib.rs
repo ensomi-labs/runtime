@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: Apache-2.0
+// Copyright 2026 Ensomi Labs
+
 //! Native audio probing and decoding with unified BASS / release-engine timeline alignment.
 //!
 //! Core logic operates purely on `Read + Seek` streams (`symphonia::core::io::MediaSource`) with

@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: Apache-2.0
+// Copyright 2026 Ensomi Labs
+
 //! Ensomi 4K mania gameplay rules.
 //!
 //! No IO and no clock: the caller passes chart objects (whole or as a stream of pages), a ruleset,

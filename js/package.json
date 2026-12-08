@@ -23,6 +23,7 @@
     "resampler",
     "licenses",
     "LICENSE",
+    "NOTICE",
     "README.md"
   ],
   "dependencies": {

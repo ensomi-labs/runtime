@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: Apache-2.0
+// Copyright 2026 Ensomi Labs
+
 import type * as ORT from 'onnxruntime-web';
 
 /** EnsomiProtocol 0.2 chart.proto field names and enum values. */

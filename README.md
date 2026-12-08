@@ -93,7 +93,7 @@ helper and the emulator tests.
 
 ## Licence
 
-Apache-2.0. The Android AAR and `@ensomi/runtime` include Symphonia (`crates/audio`, MPL-2.0; notice in
+Apache-2.0 ([`LICENSE`](LICENSE), [`NOTICE`](NOTICE)). The Android AAR and `@ensomi/runtime` include Symphonia (`crates/audio`, MPL-2.0; notice in
 `licenses/symphonia/LICENSE`, source at <https://github.com/pdeljanov/Symphonia>) for native and WebAssembly audio
 decoding. The model published at `sed-i/ensomi-r2` is licensed MIT, as its
 [card](https://huggingface.co/sed-i/ensomi-r2) states; BeatThis (CPJKU) keeps its own MIT notice

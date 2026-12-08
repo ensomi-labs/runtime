@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: Apache-2.0
+// Copyright 2026 Ensomi Labs
+
 //! The `.osz` archive of a generated chart, with the layout the web runtime gave it: `generated.osu`, the song's
 //! audio and `receipt.json`. The caller passes the bytes in and saves the archive; nothing here reads or writes a file.
 

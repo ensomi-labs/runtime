@@ -79,7 +79,7 @@ scheduler.work().then(({ result }) => {});                 // generates ahead of
   also goes to `console.error`. The core's instance is then replaced, and the next `generateChart` loads the model
   into the new one from `source` again.
 
-Apache-2.0. Includes Symphonia (MPL-2.0, `licenses/symphonia/LICENSE`; source at
+Apache-2.0 (`LICENSE`, `NOTICE`). Includes Symphonia (MPL-2.0, `licenses/symphonia/LICENSE`; source at
 <https://github.com/pdeljanov/Symphonia>) in the Wasm core for audio decoding. The model (`sed-i/ensomi-r2`) is
 licensed MIT, as its [card](https://huggingface.co/sed-i/ensomi-r2)
 states; BeatThis (CPJKU) keeps its own MIT notice (`onnx/BeatThis-LICENSE.txt`, in `models.notices`) for

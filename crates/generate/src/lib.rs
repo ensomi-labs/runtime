@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: Apache-2.0
+// Copyright 2026 Ensomi Labs
+
 //! The Ensomi chart generator's host pipeline as a state machine without IO.
 //!
 //! [`Generator`] takes the parsed `runtime.json` ([`Models`]), PCM and a [`Request`], and yields

@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: Apache-2.0
+// Copyright 2026 Ensomi Labs
+
 //! WebAssembly binding for `ensomi-generate`.
 //!
 //! The generator is a state machine: `WasmGenerator.step(outputs)` returns the next step as a plain

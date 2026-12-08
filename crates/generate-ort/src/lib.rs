@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: Apache-2.0
+// Copyright 2026 Ensomi Labs
+
 //! Runs the Ensomi chart generator's graphs with ONNX Runtime and drives its state machine.
 use ensomi_generate::{Data, Generator, Models, Phase, Step, Tensor, Tensors, BEATTHIS_GRAPH};
 use ort::session::Session;

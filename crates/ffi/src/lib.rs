@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: Apache-2.0
+// Copyright 2026 Ensomi Labs
+
 //! UniFFI bindings of the runtime core: the gameplay session, feedback state, note layout, the
 //! `.osu` loader, the chart generator and its `.osz` export ([`generator`]), the scheduler that generates
 //! for play ([`scheduler`]), and with the `sync` feature, live audio sync ([`sync`]).

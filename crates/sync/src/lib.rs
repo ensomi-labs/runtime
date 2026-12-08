@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: Apache-2.0
+// Copyright 2026 Ensomi Labs
+
 //! Live audio sync: where the sound a microphone hears lies in a known recording.
 //!
 //! [`Reference`] turns a whole decoded song into the index [Sonalign](https://github.com/ensomi-labs/sonalign)
