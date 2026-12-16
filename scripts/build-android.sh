@@ -45,7 +45,7 @@ for so in "$work/jni/arm64-v8a/"*.so; do
   '
 done
 
-cargo run --locked --release -p ensomi-runtime-ffi --features bindgen --bin uniffi-bindgen -- generate \
+cargo run --locked -p uniffi-bindgen -- generate \
   --library "$target_dir/aarch64-linux-android/release/lib$lib.so" \
   --language kotlin --out-dir "$work/kotlin" --no-format
 python3 scripts/fix-kotlin-errors.py "$work/kotlin/io/ensomi/runtime/$lib.kt"

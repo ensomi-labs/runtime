@@ -1,0 +1,13 @@
+[package]
+name = "uniffi-bindgen"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+publish = false
+description = "UniFFI CLI binding generator for the Ensomi runtime workspace."
+
+[dependencies]
+# Minor version pinned to match crates/ffi.
+uniffi = { version = "0.31", features = ["cli"] }

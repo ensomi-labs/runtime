@@ -8,3 +8,15 @@ edition = "2024"
 rust-version = "1.99"
 license = "Apache-2.0"
 repository = "https://github.com/ensomi-labs/runtime"
+
+# Optimize CPU-heavy test and DSP dependencies in dev/test builds while keeping
+# workspace crates unoptimized with full debug assertions and fast rebuilds.
+[profile.dev.package]
+chacha20.opt-level = 2
+libm.opt-level = 2
+proptest.opt-level = 2
+rand.opt-level = 2
+sonalign.opt-level = 2
+symphonia-bundle-mp3.opt-level = 2
+symphonia-codec-pcm.opt-level = 2
+symphonia-core.opt-level = 2
