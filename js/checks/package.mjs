@@ -8,7 +8,7 @@
 // Run where the packed tarball is installed, with this file copied there (RELEASING.md):
 //   node package.mjs --model-dir <ensomi-r2/onnx> --manifest <conformance/package/ensomi-package.json>
 import { createServer } from 'node:http';
-import { readFile } from 'node:fs/promises';
+import { readdir, readFile } from 'node:fs/promises';
 import { join, resolve } from 'node:path';
 import { loadModels, localFilesSource } from '@ensomi/runtime';
 
@@ -22,16 +22,19 @@ const unlisted = Buffer.from(JSON.stringify({ ...listed, files: listed.files.fil
 // /release/ serves the released directory, /package/ the same with the manifest, /changed/ that with one bit of
 // `changed` flipped, /unlisted/ the release with a manifest that leaves out `leftOut`. Every path served is recorded
 // under its root.
+const files = new Map((await readdir(modelDir)).map(name => [name, join(modelDir, name)]));
 const served = { release: [], package: [], changed: [], unlisted: [] };
-const manifests = { package: manifest, changed: manifest, unlisted };
+const manifests = new Map(Object.entries({ package: manifest, changed: manifest, unlisted }));
 const server = createServer(async (request, response) => {
     const [, root, path] = request.url.split('/');
-    let bytes = path === 'ensomi-package.json' ? manifests[root] : await readFile(join(modelDir, path)).catch(() => undefined);
+    const file = files.get(path);
+    let bytes = path === 'ensomi-package.json' ? manifests.get(root) : file && await readFile(file).catch(() => undefined);
     if (bytes && root === 'changed' && path === changed) {
         bytes = Buffer.from(bytes);
         bytes[0] ^= 1;
     }
-    served[root]?.push(path);
+    if (Object.hasOwn(served, root))
+        served[root].push(path);
     response.writeHead(bytes ? 200 : 404).end(bytes);
 });
 await new Promise(done => server.listen(0, '127.0.0.1', done));
