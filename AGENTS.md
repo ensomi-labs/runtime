@@ -8,8 +8,8 @@ Read `README.md` first; its boundary rules are decisions, not suggestions.
   Validate only where outside input enters (fixtures, bindings, model files).
 - Behaviour is pinned by `conformance/` fixtures: plain JSON, or a small binary format
   described beside it, that another implementation can read without this code.
-- Apple builds (`scripts/build-apple.sh`, `swift test`) run on macOS. Cargo output stays in
-  `target/`.
+- Apple builds (`scripts/build-apple.sh`, `swift test`) run on macOS. Cargo build outputs
+  share `~/ensomi/.cache/cargo-target` via `~/ensomi/.cargo/config.toml` (see `../docs/hygiene.md`).
 
 ## Facts shared with other Ensomi repositories
 
